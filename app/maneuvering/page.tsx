@@ -255,7 +255,7 @@ export default function ManeuveringPage() {
                       label={{ value: "Y (m)", angle: -90, position: "insideLeft", fill: cv("var(--text-dim)"), fontSize: 10 }} />
                     <Tooltip cursor={{ strokeDasharray: "3 3" }}
                       contentStyle={{ background: "var(--card)", color: "var(--text)", border: "1px solid color-mix(in srgb, var(--g2) 20%, transparent)", borderRadius: 8, fontSize: "0.78rem" }}
-                      formatter={(v: number) => [`${v} m`]} />
+                      formatter={(v) => [`${v} m`]} />
                     <Scatter name="Ship Track" data={tc.data} fill={cv("var(--success)")} line={{ stroke: cv("var(--success)"), strokeWidth: 2.5 }} />
                   </ScatterChart>
                 </ResponsiveContainer>

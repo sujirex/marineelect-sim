@@ -277,7 +277,7 @@ export default function ElectricalPage() {
                       <Pie data={pieData} cx="50%" cy="50%" outerRadius={75} dataKey="value" fontSize={10}>
                         {pieData.map((_, i) => <Cell key={i} fill={cv(COLORS[i % COLORS.length])} />)}
                       </Pie>
-                      <Tooltip contentStyle={{ background: "var(--card)", color: "var(--text)", border: "1px solid color-mix(in srgb, var(--g2) 20%, transparent)", borderRadius: 8, fontSize: "0.75rem" }} formatter={(v: number) => [`${v.toLocaleString()} kW`]} />
+                      <Tooltip contentStyle={{ background: "var(--card)", color: "var(--text)", border: "1px solid color-mix(in srgb, var(--g2) 20%, transparent)", borderRadius: 8, fontSize: "0.75rem" }} formatter={(v) => [`${Number(v ?? 0).toLocaleString()} kW`]} />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
@@ -295,7 +295,7 @@ export default function ElectricalPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke={cv("var(--border)")} horizontal={false} />
                 <XAxis type="number" stroke={cv("var(--text-dim)")} fontSize={11} />
                 <YAxis dataKey="name" type="category" stroke={cv("var(--text-dim)")} fontSize={10} width={170} />
-                <Tooltip contentStyle={{ background: "var(--card)", color: "var(--text)", border: "1px solid color-mix(in srgb, var(--g2) 20%, transparent)", borderRadius: 8, fontSize: "0.8rem" }} formatter={(v: number) => [`${v.toLocaleString()} `]} />
+                <Tooltip contentStyle={{ background: "var(--card)", color: "var(--text)", border: "1px solid color-mix(in srgb, var(--g2) 20%, transparent)", borderRadius: 8, fontSize: "0.8rem" }} formatter={(v) => [`${Number(v ?? 0).toLocaleString()} `]} />
                 <Legend wrapperStyle={{ fontSize: "0.8rem" }} />
                 <Bar dataKey="kW" fill={cv("var(--accent2)")} name="Active Power (kW)" radius={[0,3,3,0]} />
                 <Bar dataKey="kVAR" fill={cv("var(--t-warn)")} name="Reactive Power (kVAR)" radius={[0,3,3,0]} />
