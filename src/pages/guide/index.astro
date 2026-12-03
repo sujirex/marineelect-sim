@@ -1,0 +1,62 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+import { axesFigure } from '../../scripts/figures';
+---
+<AppShell title="Guide & method" description="Methods, formulas, limits and references behind MarineElect Sim." pageKey="guide">
+  <div class="ph"><div><h1>Guide &amp; method</h1><p>How each simulator works, what it assumes, and where its formulas come from.</p></div></div>
+  <div class="card prose" style="max-width:none">
+    <h2>Using it</h2>
+    <ol>
+      <li>Pick a starting ship on the Manoeuvring or Propulsion page and change any particular; results recalculate after a short pause. The ship is remembered in this browser and shared by both pages.</li>
+      <li>Presets are typical particulars for each type, not a specific ship. The VLCC uses the published KVLCC2 benchmark hull, propeller and rudder dimensions.</li>
+      <li>On the Power plant page pick a ship of the MarineElect demo fleet, an operating condition and a scenario. Sets on line and running consumers come from that ship's load analysis.</li>
+    </ol>
+
+    <h2>Manoeuvring — MMG model</h2>
+    <Fragment set:html={axesFigure} />
+    <p>Three degrees of freedom (surge u, sway v at midship, yaw r) in deep, calm water, integrated with fourth-order Runge–Kutta at 0.5 s:</p>
+    <div class="formula">(m + m_x) u̇ − m v r = X_H + X_P + X_R<br>(m + m_y) v̇ + m u r = Y_H + Y_R<br>(I_zz + J_z) ṙ = N_H + N_R</div>
+    <p>The added-mass coupling terms are carried inside X′vr and Y′r, as in the Yoshimura &amp; Masumoto (2011) coefficient set. Hull forces are polynomials in v′ = v/U and r′ = rL/U, non-dimensional on ½ρLdU²:</p>
+    <div class="formula">X′_H = −R′₀ + X′vv v′² + X′vr v′r′ + X′rr r′² + X′vvvv v′⁴<br>Y′_H = Y′v v′ + Y′r r′ + Y′vvv v′³ + Y′vvr v′²r′ + Y′vrr v′r′² + Y′rrr r′³ (N′_H alike)<br>k = 2d/L · Y′v = −(½πk + 1.4 C_b B/L) · Y′r = m′x + 0.5 C_b B/L · N′v = −k · N′r = −0.54k + k²<br>Y′vvv = −(0.185 L/B + 0.48) · Y′vvr = −0.75 · Y′vrr = −(0.26 (1 − C_b) L/B + 0.11) · Y′rrr = −0.051<br>N′vvv = 0.69 C_b − 0.66 · N′vvr = 1.55 C_b B/L − 0.76 · N′vrr = −(0.075 (1 − C_b) L/B − 0.098) · N′rrr = 0.25 C_b B/L − 0.056<br>X′vv = 1.15 C_b B/L − 0.18 · X′vr = m′y + 1.91 C_b B/L − 0.08 · X′rr = −0.085 C_b B/L + 0.008 · X′vvvv = −6.68 C_b B/L + 1.10</div>
+    <p>The regressions were fitted for L/B 2.6–7.1, d/B 0.25–0.46 and C_b 0.51–0.65; outside that range the page shows a warning. Added masses: Clarke et al. (1983) for m′y and J′z, m′x ≈ 0.08 m′; radius of gyration 0.25 L.</p>
+    <p><b>Propeller:</b> X_P = (1 − t) ρ n² D⁴ K_T(J), J = u(1 − w_P)/(nD), with w_P = w₀ e^(−4β_P²) and β_P = β − x′_P r′ (x′_P = −0.48). Astern and in reverse flow the four-quadrant B-series data is used.</p>
+    <p><b>Rudder:</b> F_N = ½ρ A_R U_R² f_α sin α_R with f_α = 6.13Λ/(Λ + 2.25); u_R includes the propeller race through ε and κ (ε = 2.26 − 1.82(1 − w), κ = 0.55/ε); v_R = U γ_R (β − ℓ′_R r′) with γ_R = 2.06 C_b B/L + 0.14, ℓ′_R = −0.9; X_R = −(1 − t_R) F_N sin δ, Y_R = −(1 + a_H) F_N cos δ, N_R = −(x_R + a_H x_H) F_N cos δ, t_R = 0.39, a_H = 3.6 C_b B/L, x′_H = −0.4, x′_R = −0.5. Rudder rate 2.32 °/s (35° to 30° the other side in 28 s, SOLAS II-1/29).</p>
+    <h3>IMO MSC.137(76) criteria</h3>
+    <ul>
+      <li>Turning ability: advance ≤ 4.5 L, tactical diameter ≤ 5 L (35° or maximum rudder).</li>
+      <li>Initial turning: with 10° rudder, the ship travels ≤ 2.5 L before the heading has changed 10°.</li>
+      <li>10/10 zig-zag first overshoot: 10° if L/V &lt; 10 s; 20° if L/V ≥ 30 s; 5 + ½(L/V) between. Second overshoot: 25°, 40°, 17.5 + 0.75(L/V).</li>
+      <li>20/20 zig-zag first overshoot ≤ 25°.</li>
+      <li>Crash stop track reach ≤ 15 L; the Administration may accept up to 20 L for ships of large displacement.</li>
+    </ul>
+    <p>Crash stop: revolutions fall linearly to zero in 30 s and to 70 % astern in a further 30 s; the run ends when the ship stops.</p>
+
+    <h2>Propulsion</h2>
+    <div class="formula">R_T = ½ρSV² [(1 + k) C_F + C_A + C_R] · C_F = 0.075 / (log₁₀ Re − 2)² (ITTC-1957)<br>1 + k = 1 + 25.6 C_b / ((L/B)² √(B/T)) − 0.095 (Watanabe) · C_A = 0.006 (L + 100)^−0.16 − 0.00205 (Holtrop)<br>S = 1.7 L T + ∇/T (Mumford) · C_R entered (wave and residual resistance, from model tests)<br>w = 0.5 C_b − 0.05 single screw, 0.55 C_b − 0.20 twin (Taylor) · t: Holtrop (1984) · η_R: Holtrop<br>T = R_T / ((1 − t) · propellers) · K_T/J² = T / (ρ D² V_a²) → J, n · P_D = 2πnQ / η_R · P_B = P_D / η_S</div>
+    <p>K_T and K_Q are the Oosterveld &amp; van Oossanen (1975) polynomials of the Wageningen B-series (39 and 47 terms in J, P/D, A_E/A_0 and Z), valid for 2 ≤ Z ≤ 7, 0.30 ≤ A_E/A_0 ≤ 1.05, 0.5 ≤ P/D ≤ 1.4 at Rn = 2·10⁶ (no scale correction). Four-quadrant C_T* and C_Q* are Fourier series in β for the tabulated B-series propellers.</p>
+    <p><b>Engine layout:</b> the propeller curve P = c·n³ through the service point, with a 15 % sea margin for the heavy curve; a light-running margin of 5 % keeps the clean-hull curve to the right. <b>Cavitation:</b> Keller, A_E/A_0 ≥ (1.3 + 0.3Z) T / ((p₀ − p_v) D²) + K with K = 0.2 (single screw), shaft immersion T − 0.55D. <b>Bollard pull:</b> K_T(0) at the revolutions where the engine reaches rated torque, × 0.95.</p>
+    <p>Wave resistance is not estimated: enter C_R from model tests for Froude numbers above about 0.24.</p>
+
+    <h2>Power plant dynamics</h2>
+    <div class="formula">Σ 2H·S dω/dt = Σ P_m − P_load (1 + (ω − 1)) · governor: P_cmd = P_set + (ω_ref − ω)/R · P_rated<br>engine: T_e dP_m/dt = min(P_cmd, boost + step·P_rated) − P_m · turbo: T_t d(boost)/dt = P_m − boost<br>field: T′d0 dE′/dt = E_fd − E′ − (x_d − x′_d) I_q · terminal V = ½(E′ + √(E′² − 4 x′_d Q/S)) · AVR: PI on V_ref − V</div>
+    <p>Typical data by set speed: medium-speed H 1.6 s, T_e 0.4 s, T_t 3.5 s, first load step 33 %; high-speed H 0.9 s, 0.25 s, 1.5 s, 50 %; droop 4 %; x_d 2.0, x′_d from MarineElect. Motors start as a constant impedance at the starter's multiple of rated current and pf 0.3; starting time grows when the voltage is low. Under-frequency below 90 % for 2 s trips the main sets; preferential trip sheds non-essential groups after 2, 5 and 10 s of overload; the standby set starts on overload or set loss and closes after 25 s plus synchronising.</p>
+    <h3>Limits used</h3>
+    <ul>
+      <li>IACS UR M3: transient frequency within 10 % of rated on a load step, recovering to within ±1 % of the final value in 5 s; load steps as the engine allows (ISO 8528-5 by BMEP).</li>
+      <li>IACS UR E13: voltage dip not more than 15 % when 60 % of rated current at pf ≤ 0.4 is switched on, recovering to ±3 % within 1.5 s.</li>
+      <li>SOLAS II-1/42–43: emergency source starts automatically and takes the load within 45 s.</li>
+    </ul>
+
+    <h2>References</h2>
+    <ul>
+      <li>Yasukawa, H. &amp; Yoshimura, Y. (2015). Introduction of MMG standard method for ship maneuvering predictions. J. Marine Science and Technology 20, 37–52.</li>
+      <li>Yoshimura, Y. &amp; Masumoto, Y. (2011). Hydrodynamic database and manoeuvring prediction method with medium high-speed merchant ships and fishing vessels. MARSIM.</li>
+      <li>Clarke, D., Gedling, P. &amp; Hine, G. (1983). The application of manoeuvring criteria in hull design using linear theory. Trans. RINA.</li>
+      <li>Oosterveld, M. W. C. &amp; van Oossanen, P. (1975). Further computer-analyzed data of the Wageningen B-screw series. International Shipbuilding Progress 22.</li>
+      <li>Holtrop, J. (1984). A statistical re-analysis of resistance and propulsion data. International Shipbuilding Progress 31.</li>
+      <li>IMO Resolution MSC.137(76) Standards for ship manoeuvrability, and MSC/Circ.1053 Explanatory notes.</li>
+      <li>IACS Unified Requirements M3 (speed governors) and E13 (generator voltage); ISO 8528-5; SOLAS Chapter II-1.</li>
+      <li>B-series coefficient tables transcribed from the ShipSIM Modelica library (BSD-3-Clause), see LICENSE-THIRD-PARTY.md in the source.</li>
+    </ul>
+  </div>
+</AppShell>

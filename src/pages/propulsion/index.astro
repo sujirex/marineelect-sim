@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Propulsion & engine" description="Resistance, Wageningen B-series operating point, speed–power curve, engine layout, cavitation and bollard pull." pageKey="propulsion" wide>
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/propulsion';
+  init();
+</script>

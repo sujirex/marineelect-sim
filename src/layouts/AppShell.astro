@@ -1,0 +1,71 @@
+---
+import '../styles/tokens.css';
+import '../styles/app.css';
+
+interface Props { title: string; description: string; pageKey: string; wide?: boolean }
+const { title, description, pageKey, wide } = Astro.props;
+const NAV = [
+  ['Simulation', [['home', '/', 'Overview'], ['manoeuvring', '/manoeuvring/', 'Manoeuvring trials'], ['propulsion', '/propulsion/', 'Propulsion & engine'], ['power-plant', '/power-plant/', 'Power plant dynamics']]],
+  ['Reference', [['guide', '/guide/', 'Guide & method'], ['elec', 'https://marineelect.sujikumar.com', 'MarineElect ↗']]],
+] as const;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = new URL(path, Astro.site).href;
+const fullTitle = pageKey === 'home' ? 'MarineElect Sim — ship manoeuvring, propulsion and power plant simulation' : `${title} — MarineElect Sim`;
+---
+<!doctype html>
+<html lang="en" data-page={pageKey}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="author" content="Suji Kumar C" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {pageKey === 'not-found' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MarineElect Sim" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#07080D" media="(prefers-color-scheme: dark)" />
+  <script is:inline src="/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stripe" aria-hidden="true"></div>
+  <header class="appbar">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-menu>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><span>MarineElect Sim</span><small>simulation</small></a>
+    <span class="grow"></span>
+    <button class="icon-btn" type="button" aria-label="Toggle dark mode" data-theme-toggle>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg>
+    </button>
+  </header>
+  <div class="shell">
+    <nav class="sidebar" aria-label="Pages">
+      {NAV.map(([group, items]) => (
+        <div class="nav-group">
+          <p class="nav-h">{group}</p>
+          {items.map(([key, href, label]) => (
+            <a class:list={["nav-link", { active: key === pageKey }]} href={href} aria-current={key === pageKey ? "page" : undefined} rel={href.startsWith("http") ? "noopener" : undefined}>{label}</a>
+          ))}
+        </div>
+      ))}
+      <p class="credit">Data stays in this browser. Built by <a href="https://sujikumar.com/" rel="author">Suji Kumar C</a></p>
+    </nav>
+    <div class="backdrop" data-menu-close></div>
+    <main id="main" class:list={['main', { wide }]}><slot /></main>
+  </div>
+  <div class="tip" role="tooltip" hidden></div>
+  <script>
+    import { initShell } from '../scripts/shell';
+    initShell();
+  </script>
+</body>
+</html>

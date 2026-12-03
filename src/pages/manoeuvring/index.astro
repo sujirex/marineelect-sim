@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Manoeuvring trials" description="Turning circle, zig-zag and crash stop simulated with the MMG model and checked against IMO MSC.137(76)." pageKey="manoeuvring" wide>
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/manoeuvring';
+  init();
+</script>

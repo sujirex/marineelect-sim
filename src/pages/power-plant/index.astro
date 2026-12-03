@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Power plant dynamics" description="Frequency and voltage on the main switchboard for load steps, motor starts, loss of a generator and blackout recovery." pageKey="power-plant" wide>
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/plant';
+  init();
+</script>

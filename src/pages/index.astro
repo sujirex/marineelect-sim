@@ -1,0 +1,19 @@
+---
+import AppShell from '../layouts/AppShell.astro';
+---
+<AppShell title="Overview" description="Ship manoeuvring trials with the MMG model, Wageningen B-series propulsion and engine matching, and dynamic simulation of the ship's power plant — in the browser." pageKey="home">
+  <div class="ph"><div><h1>MarineElect Sim</h1><p>Three simulators for marine engineers, each built on a published method and checked against the rule it serves. Change the ship and the results follow.</p></div></div>
+  <div class="modcards">
+    <a class="modcard" href="/manoeuvring/"><h2>Manoeuvring trials</h2><p>Turning circle, 10/10 and 20/20 zig-zag and crash stop, in surge, sway and yaw, with the ship drawn to scale along its track.</p>
+      <ul><li>MMG model (Yasukawa &amp; Yoshimura 2015)</li><li>Hull coefficients from main particulars (Yoshimura &amp; Masumoto 2011)</li><li>Checked against IMO MSC.137(76)</li></ul></a>
+    <a class="modcard" href="/propulsion/"><h2>Propulsion &amp; engine</h2><p>Resistance, wake and thrust deduction, the propeller's operating point, speed–power and the engine layout diagram.</p>
+      <ul><li>Wageningen B-series, full 39/47-term polynomials and four-quadrant data</li><li>Pitch matched to the engine with a light-running margin</li><li>Keller cavitation check, bollard pull</li></ul></a>
+    <a class="modcard" href="/power-plant/"><h2>Power plant dynamics</h2><p>Frequency and voltage, second by second, for load steps, motor starts, loss of a set and blackout recovery.</p>
+      <ul><li>Governor with droop and power management, turbocharger lag, AVR</li><li>Preferential trip, standby start, emergency generator</li><li>IACS UR M3 / E13 and SOLAS II-1/42–43 limits</li></ul></a>
+  </div>
+  <div class="card prose" style="max-width:none">
+    <h2>What these are, and are not</h2>
+    <p>The simulators use regression formulas and standard series that estimate a ship's behaviour from its main particulars. They are good for comparing designs, understanding a trial result, preparing a test procedure or teaching — typically within 10–30 % of trials for manoeuvring and a few percent for propeller performance inside the series range. Class approval and contract figures come from model tests, sea trials and the makers' data.</p>
+    <p>The power plant simulator uses the ships, generators and consumers of the <a href="https://marineelect.sujikumar.com">MarineElect</a> demo fleet, so the same ship can be checked steady-state there and dynamically here. The <a href="/guide/">guide</a> lists every formula and reference.</p>
+  </div>
+</AppShell>

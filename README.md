@@ -1,42 +1,31 @@
-# MarineElect Simulation Engine
+# MarineElect Sim
 
-Ship maneuvering, propulsion, and electrical simulation for marine engineers.
+Ship simulation for marine engineers, in the browser: manoeuvring trials, propulsion and engine matching, and power plant dynamics.
 
-**Attribution:** Simulation physics derived in part from [ShipSIM](https://github.com/BasilioPV/ShipSIM) (BSD-3-Clause) by Basilio Puente Varela & M. Dolores Fernandez Ballesteros. See [LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md).
+Live: https://sim.sujikumar.com
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+| Page | Method | Checked against |
+|---|---|---|
+| Manoeuvring trials (`/manoeuvring/`) | 3-DOF MMG model (Yasukawa & Yoshimura 2015); hull coefficients from main particulars (Yoshimura & Masumoto 2011); added mass (Clarke 1983); MMG rudder with propeller race; four-quadrant propeller for the crash stop; RK4, 0.5 s | IMO MSC.137(76): advance, tactical diameter, initial turning, 10/10 and 20/20 overshoots, stopping track reach |
+| Propulsion & engine (`/propulsion/`) | ITTC-1957 friction, Watanabe form factor, Holtrop correlation allowance, user C_R; Taylor wake, Holtrop thrust deduction and η_R; Wageningen B-series 39/47-term polynomials; speed–power; engine layout with sea and light-running margins; Keller cavitation; pitch matching; bollard pull | Engine MCR / rpm limits, Keller minimum area ratio |
+| Power plant dynamics (`/power-plant/`) | Swing equation, droop governors with power management, engine and turbocharger lag with load-step capability, one-axis generator with PI AVR, motor starting, preferential trip, standby start, emergency generator and blackout recovery — on the MarineElect demo ships | IACS UR M3 and E13, SOLAS II-1/42–43 |
+| Guide (`/guide/`) | Every formula, limit and reference | |
 
-## Getting Started
+The ships for the power plant come from the MarineElect demo fleet (shared engine code in `src/lib/mel/`).
 
-First, run the development server:
+Regression-based manoeuvring predictions are typically within 10–30 % of trials; class approval relies on model tests, trials and makers' data.
 
-```bash
+## Development
+
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
+npm run build      # astro check + build + CSP headers and sitemap
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Cloudflare Pages: build command `npm run build`, output directory `dist`, `NODE_VERSION=22`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Third-party data: Wageningen B-series coefficient tables transcribed from ShipSIM (BSD-3-Clause) — see `LICENSE-THIRD-PARTY.md`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Suji Kumar C](https://sujikumar.com).
