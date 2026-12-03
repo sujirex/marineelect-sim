@@ -53,11 +53,11 @@ const fullTitle = pageKey === 'home' ? 'MarineElect Sim — ship manoeuvring, pr
         <div class="nav-group">
           <p class="nav-h">{group}</p>
           {items.map(([key, href, label]) => (
-            <a class:list={["nav-link", { active: key === pageKey }]} href={href} aria-current={key === pageKey ? "page" : undefined} rel={href.startsWith("http") ? "noopener" : undefined}>{label}</a>
+            <a class:list={["nav-link", { active: key === pageKey }]} href={href} aria-current={key === pageKey ? "page" : undefined} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener" : undefined}>{label}</a>
           ))}
         </div>
       ))}
-      <p class="credit">Data stays in this browser. Built by <a href="https://sujikumar.com/" rel="author">Suji Kumar C</a></p>
+      <p class="credit">Data stays in this browser. Built by <a href="https://sujikumar.com/" target="_blank" rel="author noopener">Suji Kumar C</a></p>
     </nav>
     <div class="backdrop" data-menu-close></div>
     <main id="main" class:list={['main', { wide }]}><slot /></main>
